@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24152f">
+<title>A Little New Year Surprise ❤️</title>
+<style>
+:root{--pink:#ffb6c9;--rose:#ff6f9f;--ink:#29182f;--cream:#fff8fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);
+background:radial-gradient(circle at 15% 15%,#59345f 0,transparent 32%),radial-gradient(circle at 85% 80%,#7c365f 0,transparent 30%),linear-gradient(145deg,#1b142b,#39203e 55%,#25162e);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:43px 43px}
+.wrap{width:min(680px,92%);margin:0 auto;padding:34px 0 50px;position:relative}
+.top{text-align:center;font:600 12px Arial,sans-serif;letter-spacing:3px;color:#ffd8e4}
+h1{font-size:clamp(38px,9vw,66px);line-height:1.02;text-align:center;margin:18px 0 12px;color:#ffe8ef;text-shadow:0 5px 28px #ff6f9f55}
+.sub{text-align:center;color:#f5cbd8;font:15px Arial,sans-serif;line-height:1.7}
+.card{margin:28px auto;padding:28px 22px;border:1px solid #ffd4e333;border-radius:26px;background:#fff9fc0d;box-shadow:0 18px 60px #09061155;backdrop-filter:blur(8px);text-align:center}
+.heart{font-size:48px;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+button{border:0;border-radius:999px;padding:14px 21px;margin:7px;background:linear-gradient(135deg,#ffb5c9,#ff719f);color:#32182a;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 7px 22px #ff6f9f33}
+button.secondary{background:#ffffff16;color:#ffe8ef;border:1px solid #ffffff42}
+button:active{transform:scale(.97)}
+.hidden{display:none!important}
+.message{font-size:19px;line-height:1.8;color:#fff0f5}
+.small{font:13px Arial,sans-serif;color:#eacbd6;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;margin-top:15px}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1px solid #ffd4e366;background:#fff9fc;color:#32182a;padding:14px;font:15px Arial,sans-serif;resize:vertical}
+.popup{position:fixed;inset:0;background:#100a19d9;display:grid;place-items:center;padding:22px;z-index:5}
+.popupbox{max-width:430px;width:100%;padding:30px 22px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#60344f,#35213f);border:1px solid #ffd4e366;box-shadow:0 20px 80px #0009}
+footer{text-align:center;font:12px Arial,sans-serif;color:#d9b7c6;margin-top:25px}
+a{color:#ffe3ec}
+#musicFrame{position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none}
+.spark{position:fixed;top:-20px;z-index:0;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">A LITTLE SOMETHING JUST FOR YOU ✨</div>
+  <h1>Hey, Best Friend!<br>❤️</h1>
+  <p class="sub">Before the year turns a new page…<br>I saved a tiny surprise for you.</p>
+  <section class="card" id="intro">
+    <div class="heart">💌</div>
+    <h2>Someone wants to make you smile</h2>
+    <p class="small">No guessing. Just tap below and open your New Year surprise.</p>
+    <button onclick="openSurprise()">OPEN YOUR SURPRISE ✨</button>
+  </section>
+
+  <section class="card hidden" id="main">
+    <div class="heart">🥹❤️</div>
+    <h2>Happy New Year, Best Friend!</h2>
+    <p class="message">I hope this new year brings you endless happiness, good health, big achievements and countless reasons to smile. Thank you for being you. No matter how busy life gets, I hope our friendship always stays this special. Keep shining! ✨</p>
+    <p class="small">A little reminder: you deserve all the good things coming your way.</p>
+    <div class="actions">
+      <button onclick="popup('You are genuinely one of my favourite people. Thank you for being my best friend! 🫶','A FRIENDSHIP NOTE')">A NOTE FOR YOU 💗</button>
+      <button onclick="popup('Promise me you will smile more, stress less and chase every dream this year! 🌟','ONE LITTLE PROMISE')">TAP FOR A PROMISE 🌟</button>
+      <button class="secondary" onclick="popup('Sending you the biggest virtual hug. Happy New Year! 🤗','HUG INCOMING')">SEND A HUG 🤗</button>
+    </div>
+    <div style="margin-top:24px">
+      <button class="secondary" id="musicBtn" onclick="playSong()">▶ PLAY YOUR FAVOURITE SONG 🎵</button>
+      <p class="small">Music starts only after you tap Play (your phone may ask for permission).</p>
+    </div>
+    <hr style="border:0;border-top:1px solid #ffffff2b;margin:25px 0">
+    <h3>Now it's your turn 💬</h3>
+    <p class="small">Write me a little reply. Tap Send and WhatsApp will open with your message ready.</p>
+    <textarea id="reply" placeholder="Your reply goes here..."></textarea>
+    <button onclick="sendReply()">SEND YOUR REPLY ❤️</button>
+    <p class="small">You can also just tap any surprise button above — it will prepare a WhatsApp activity note.</p>
+  </section>
+  <footer>Made with a little love, just for you. ✨</footer>
+</div>
+
+<div class="popup hidden" id="popup">
+  <div class="popupbox">
+    <div style="font-size:42px">💖</div>
+    <div class="top" id="popTitle">A LITTLE SURPRISE</div>
+    <p class="message" id="popText"></p>
+    <button onclick="closePopup()">AWWW ❤️</button>
+  </div>
+</div>
+
+<!-- YouTube player is loaded only after the visitor taps Play. -->
+<iframe id="musicFrame" title="Favourite song player" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+<script>
+const OWNER = "919925565328";
+const SONG_URL = "https://www.youtube.com/results?search_query=Tum+Ho+Toh+Saiyaara+official+song+YRF";
+function notifyOwner(text){
+  const url = "https://wa.me/" + OWNER + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+}
+function openSurprise(){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+  notifyOwner("Your New Year surprise was opened by your Best Friend ❤️");
+  confetti();
+}
+function popup(message,title){
+  document.getElementById("popText").textContent=message;
+  document.getElementById("popTitle").textContent=title;
+  document.getElementById("popup").classList.remove("hidden");
+  notifyOwner("Your Best Friend tapped: "+title);
+}
+function closePopup(){document.getElementById("popup").classList.add("hidden")}
+function sendReply(){
+  const msg=document.getElementById("reply").value.trim();
+  if(!msg){alert("Write a little reply first ❤️");return}
+  notifyOwner("New Year reply from your Best Friend:\n\n"+msg);
+}
+function playSong(){
+  // Search link is provided rather than embedding an unverified recording.
+  window.open(SONG_URL,"_blank","noopener");
+  document.getElementById("musicBtn").textContent="🎵 SONG OPENED — ENJOY!";
+  notifyOwner("Your Best Friend tapped the favourite song button 🎵");
+}
+function confetti(){
+  const chars=["✦","♡","✨","💗"];
+  for(let i=0;i<28;i++){
+    const s=document.createElement("span");s.className="spark";
+    s.textContent=chars[Math.floor(Math.random()*chars.length)];
+    s.style.left=Math.random()*100+"vw";s.style.animationDuration=(3+Math.random()*4)+"s";
+    s.style.fontSize=(12+Math.random()*18)+"px";document.body.appendChild(s);
+    setTimeout(()=>s.remove(),7500);
+  }
+}
+</script>
+</body>
+</html>
